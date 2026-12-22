@@ -9,12 +9,11 @@
    - checkpoint_save / arch_rollback  (ripristina SOLO registri e pc,
      NON la cache e NON la memoria: qui vive la vulnerabilita')
    - gestione della branch: predizione, speculazione fino a risoluzione
-     o a window_size istruzioni, poi rollback se sbagliata
+     o a rob_window_size istruzioni, poi rollback se sbagliata
    - contromisure: fence (stop speculazione dopo la branch),
      index mask (gestita nel programma o nel core) */
 
-void core_init(Core *c, const Config *cfg, const Program *prog)
-{
+void core_init(Core *c, const Config *cfg, const Program *prog) {
     c->cfg = *cfg;
     c->prog = prog;
     c->cycle = 0;
@@ -24,15 +23,13 @@ void core_init(Core *c, const Config *cfg, const Program *prog)
     /* TODO: azzerare arch e reg_ready; init di predictor, tracer */
 }
 
-void core_free(Core *c)
-{
+void core_free(Core *c) {
     cache_free(&c->cache);
     memory_free(&c->memory);
     /* TODO: liberare predictor, tracer */
 }
 
-RunResult core_run(Core *c)
-{
+RunResult core_run(Core *c) {
     RunResult r = {0};
     (void)c;
     /* TODO: ciclo principale fino a ecall */

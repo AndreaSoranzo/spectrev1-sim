@@ -1,44 +1,37 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
-/* Parametri del simulatore: gli esperimenti cambiano solo questi. */
+typedef enum { PRED_2BIT, PRED_CORRELATING } PredictorType;
 
-typedef enum {
-    PRED_2BIT,
-    PRED_CORRELATING
-} PredictorType;
-
-typedef enum {
-    MITIGATION_NONE,
-    MITIGATION_FENCE,
-    MITIGATION_INDEX_MASK
-} Mitigation;
+typedef enum { MITIGATION_NONE, MITIGATION_FENCE, MITIGATION_INDEX_MASK } Mitigation;
 
 typedef struct {
     /* cache */
-    int cache_lines;        /* numero di linee */
-    int line_size;          /* celle per linea */
-    int lat_hit;
-    int lat_miss;
+    unsigned int cache_lines;
+    unsigned int line_size;
+    unsigned int lat_hit;
+    unsigned int lat_miss;
 
-    /* istruzioni */
-    int lat_alu;
+    /* latencies */
+    unsigned int alu_latency;
+    unsigned int mem_hit_latency;
+    unsigned int mem_miss_latency;
 
-    /* speculazione */
-    int window_size;        /* max istruzioni speculative in volo (ROB modellato) */
-    int mispredict_penalty; /* cicli persi al rollback */
-    int speculation_on;     /* 0 = CPU in ordine, 1 = speculativa */
+    /* speculation */
+    unsigned int rob_window_size;
+    unsigned int mispredict_penalty;
+    int speculation_on;
 
-    /* predittore */
+    /* predictor */
     PredictorType predictor;
-    int predictor_entries;  /* righe della tabella */
-    int history_bits;       /* m, solo per il correlating */
+    unsigned int predictor_entries;
+    int history_bits;
 
     /* contromisura */
     Mitigation mitigation;
 
-    /* memoria */
-    int mem_size;           /* numero di celle */
+    unsigned long max_cycles; // this is useful to stop program if it loops
+
 } Config;
 
 Config config_default(void);

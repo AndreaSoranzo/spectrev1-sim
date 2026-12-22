@@ -11,11 +11,12 @@ typedef struct {
     size_t size;
 } Memory;
 
-void memory_init(Memory *m, size_t size);
+int memory_init(Memory *m, size_t size);
 void memory_free(Memory *m);
 void memory_reset(Memory *m);
 
-int memory_read(const Memory *m, int addr, int *out);
-int memory_write(Memory *m, int addr, int value);
+// return 0 if ok 1 otherwise (OOB ar missalign)
+int memory_read(const Memory *m, uint32_t addr, uint32_t *out);
+int memory_write(Memory *m, uint32_t addr, uint32_t value);
 
 #endif
