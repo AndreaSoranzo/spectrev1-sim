@@ -21,7 +21,7 @@ typedef enum {
     OP_JAL, // jump without conditions and store the return address
     /* cache */
     OP_CBO_FLUSH, // cache buffer flush
-    OP_RDCYCLE,   // read cycle time
+    OP_RDCYCLE,   // cycle time of the longest instruction in pipeline
     /* system */
     OP_FENCE, // Spectre mitigation that will make sure that the operation before it will be visible to any operation
               // after it

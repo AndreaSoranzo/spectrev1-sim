@@ -11,7 +11,7 @@ typedef struct {
     size_t size;
 } Memory;
 
-int memory_init(Memory *m, size_t size);
+int memory_init(Memory **m, size_t size);
 void memory_free(Memory *m);
 void memory_reset(Memory *m);
 

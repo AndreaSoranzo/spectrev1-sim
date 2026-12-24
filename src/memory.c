@@ -2,13 +2,22 @@
 #include <stdlib.h>
 #include <string.h>
 
-int memory_init(Memory *m, size_t size) {
+int memory_init(Memory **m, size_t size) {
     if (!m || size == 0)
         return -1;
-    m->data = calloc(size, 1);
-    if (!m->data)
+
+    Memory *mem = calloc(1, sizeof(Memory));
+    if (!mem)
         return -1;
-    m->size = size;
+
+    mem->data = calloc(size, 1);
+    if (!mem->data) {
+        free(mem);
+        return -1;
+    }
+
+    mem->size = size;
+    *m = mem;
     return 0;
 }
 
